@@ -1,0 +1,8 @@
+[Unit]
+Description=Idioteque alarm tick
+[Service]
+Type=oneshot
+User=idio
+WorkingDirectory=/home/idio/idioteque
+EnvironmentFile=/etc/idioteque/env
+ExecStart=/usr/bin/python3 -m idioteque.main alarms

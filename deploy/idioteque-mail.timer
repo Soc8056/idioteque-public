@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the inbox every 2 min
+[Timer]
+# Two minutes, because a tick that finds nothing new costs about half a
+# second: it asks the server for UIDs above the last one it saw. A full
+# re-read still happens every 30 min so read/unread flags cannot drift.
+OnCalendar=*:0/2
+Persistent=true
+[Install]
+WantedBy=timers.target

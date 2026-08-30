@@ -1,0 +1,8 @@
+[Unit]
+Description=Drain ticks from the page every 30s
+[Timer]
+OnCalendar=*:*:0/30
+AccuracySec=1s
+Persistent=false
+[Install]
+WantedBy=timers.target

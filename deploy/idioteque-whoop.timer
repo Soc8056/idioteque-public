@@ -1,0 +1,10 @@
+[Unit]
+Description=Whoop pull every 2h from 06:00
+[Timer]
+# Was once a day at 08:05, which meant the page showed yesterday's recovery
+# until the following morning — and recovery is the number the gym decision
+# turns on. WHOOP scores it when you wake, which is not a fixed time.
+OnCalendar=06,08,10,12,14,16,18,20:05:00
+Persistent=true
+[Install]
+WantedBy=timers.target

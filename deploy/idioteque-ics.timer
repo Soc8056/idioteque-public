@@ -1,0 +1,7 @@
+[Unit]
+Description=Coursework pull every 6h
+[Timer]
+OnCalendar=0/6:15
+Persistent=true
+[Install]
+WantedBy=timers.target
