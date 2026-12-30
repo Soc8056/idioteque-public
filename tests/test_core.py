@@ -1896,6 +1896,13 @@ class TestCoursework(unittest.TestCase):
         self.assertEqual(connectors.body_from_summary("Studio critique"), "Studio critique")
 
     def test_parser_keeps_category_and_unescapes_entities(self):
+        # 03:59Z is 23:59 the evening before in New York, so pin the zone:
+        # without it this passes or fails depending on where it runs.
+        zone = unittest.mock.patch.dict(os.environ, {"TZ": "America/New_York"})
+        self.addCleanup(time.tzset)
+        self.addCleanup(zone.stop)
+        zone.start()
+        time.tzset()
         ics = ("BEGIN:VEVENT\r\n"
                "UID:abc123\r\n"
                "SUMMARY:C &amp; Q Board for Dennett is due\r\n"
@@ -1905,7 +1912,7 @@ class TestCoursework(unittest.TestCase):
         (ev,) = connectors._parse_ics(ics)
         self.assertEqual(ev["category"], "PSY-101-010-FL26")
         self.assertEqual(ev["summary"], "C & Q Board for Dennett is due")
-        self.assertEqual(ev["date"], "2026-09-02")
+        self.assertEqual(ev["date"], "2026-09-01")
 
     def test_event_without_a_category_still_parses(self):
         ics = ("BEGIN:VEVENT\r\nUID:x\r\nSUMMARY:Something is due\r\n"
